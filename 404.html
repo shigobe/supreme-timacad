@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена — Кампус Тимирязевки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #e8f5e9;
+            text-align: center;
+            color: #1a2e1a;
+        }
+
+        .container {
+            max-width: 500px;
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: 16px;
+            box-shadow: 0 12px 40px rgba(46, 125, 50, 0.22);
+        }
+
+        .error-emoji {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 80px;
+            color: #1a5c2a;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #1a5c2a;
+            margin-bottom: 18px;
+        }
+
+        p {
+            color: #3a4a3a;
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 35px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            background: #2e7d32;
+            color: #fff;
+            margin-top: 20px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: #1a5c2a;
+            transform: scale(1.04);
+            box-shadow: 0 6px 25px rgba(46, 125, 50, 0.35);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="error-emoji">😕</span>
+        <h1>404</h1>
+        <h2>Упс! Страница не найдена</h2>
+        <p>К сожалению, мы не можем найти страницу, которую вы ищете.</p>
+        <p>Возможно, вы перешли по несуществующей ссылке или адрес был введён неверно.</p>
+        <a href="index.html" class="btn">Вернуться на главную</a>
+    </div>
+</body>
+</html>

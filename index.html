@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Кампус Тимирязевки — гид для первокурсников</title>
+    <meta name="description" content="Сайт-путеводитель по кампусу РГАУ МСХА имени К.А. Тимирязева для первокурсников">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* ============================================ */
+        /* 1. БАЗОВЫЕ СТИЛИ                             */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a2e1a;
+            background: #f0f5ef;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* 2. ЦВЕТА                                     */
+        /* ============================================ */
+        :root {
+            --green-dark: #1a5c2a;
+            --green-mid: #2e7d32;
+            --green-light: #43a047;
+            --green-pale: #c8e6c9;
+            --green-bg: #e8f5e9;
+            --white: #ffffff;
+            --gray-light: #f5f8f5;
+            --gray: #d5dfd5;
+            --gray-dark: #3a4a3a;
+            --shadow: 0 6px 25px rgba(46, 125, 50, 0.13);
+            --shadow-hover: 0 12px 40px rgba(46, 125, 50, 0.22);
+            --radius: 16px;
+        }
+
+        /* ============================================ */
+        /* 3. ШАПКА                                     */
+        /* ============================================ */
+        .header {
+            background: var(--green-dark);
+            box-shadow: 0 3px 20px rgba(0,0,0,0.25);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            font-weight: 300;
+            color: #a5d6a7;
+        }
+
+        .logo-text {
+            color: #fff;
+        }
+
+        .logo-accent {
+            color: #a5d6a7;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-list a {
+            font-weight: 500;
+            color: rgba(255,255,255,0.8);
+            transition: 0.3s;
+            padding: 5px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: #fff;
+            border-bottom-color: #a5d6a7;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 26px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ============================================ */
+        /* 4. СЛАЙДЕР — адаптивная высота              */
+        /* ============================================ */
+        .slider {
+            margin-top: 72px;
+        }
+
+        .slideshow-container {
+            position: relative;
+            max-width: 100%;
+            overflow: hidden;
+            background: var(--green-dark);
+        }
+
+        .slide {
+            display: none;
+            position: relative;
+        }
+
+        .slide img {
+            width: 100%;
+            height: auto;
+            max-height: 520px;
+            object-fit: cover;
+        }
+
+        .slide-text {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.7);
+            width: 80%;
+            max-width: 700px;
+            background: rgba(26, 92, 42, 0.35);
+            padding: 24px 32px;
+            border-radius: var(--radius);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .slide-text h2 {
+            font-size: 36px;
+            margin-bottom: 6px;
+        }
+
+        .slide-text p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .prev,
+        .next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            padding: 12px 16px;
+            color: #fff;
+            font-size: 20px;
+            background: rgba(26, 92, 42, 0.6);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .prev:hover,
+        .next:hover {
+            background: var(--green-dark);
+        }
+
+        .prev {
+            left: 16px;
+        }
+        .next {
+            right: 16px;
+        }
+
+        .dots-container {
+            text-align: center;
+            padding: 14px 0;
+            background: var(--green-bg);
+        }
+
+        .dot {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            margin: 0 6px;
+            background: #b8c9b5;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .dot.active {
+            background: var(--green-mid);
+            transform: scale(1.25);
+        }
+
+        .fade {
+            animation: fade 1.5s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0.4;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ============================================ */
+        /* 5. ПРИВЕТСТВИЕ                              */
+        /* ============================================ */
+        .greeting {
+            padding: 26px 0;
+            background: var(--green-pale);
+            text-align: center;
+            border-bottom: 3px solid var(--green-mid);
+        }
+
+        .greeting-block {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--green-dark);
+        }
+
+        /* ============================================ */
+        /* 6. СЕКЦИИ                                    */
+        /* ============================================ */
+        section {
+            padding: 60px 0;
+        }
+
+        section:nth-child(even) {
+            background: var(--green-bg);
+        }
+
+        section:nth-child(odd) {
+            background: var(--white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--green-mid);
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+
+        .text-center {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        /* ============================================ */
+        /* 7. БЫСТРЫЙ СТАРТ                            */
+        /* ============================================ */
+        .quick-start {
+            background: var(--white);
+        }
+
+        .quick-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .quick-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 34px 24px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border: 1px solid var(--green-pale);
+        }
+
+        .quick-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--green-light);
+        }
+
+        .quick-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+            color: var(--green-mid);
+            font-weight: 300;
+        }
+
+        .quick-card h3 {
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--green-dark);
+        }
+
+        .quick-card p {
+            color: var(--gray-dark);
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+
+        /* ============================================ */
+        /* 8. ЛОЗУНГИ                                  */
+        /* ============================================ */
+        .slogans {
+            background: var(--green-pale);
+            padding: 36px 0;
+            border-top: 3px solid var(--green-mid);
+            border-bottom: 3px solid var(--green-mid);
+        }
+
+        .slogan-block {
+            text-align: center;
+            padding: 8px 0;
+        }
+
+        .slogan-text {
+            font-size: 20px;
+            font-style: italic;
+            color: var(--green-dark);
+            font-weight: 500;
+            background: var(--white);
+            padding: 16px 28px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            display: inline-block;
+        }
+
+        /* ============================================ */
+        /* 9. КАРТОЧКИ ИНФРАСТРУКТУРЫ                  */
+        /* ============================================ */
+        .infra-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 28px;
+        }
+
+        .infra-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+            border: 1px solid var(--green-pale);
+        }
+
+        .infra-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--green-light);
+        }
+
+        .infra-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: var(--gray-light);
+        }
+
+        .infra-card-body {
+            padding: 20px;
+        }
+
+        .infra-card-body h3 {
+            color: var(--green-dark);
+            margin-bottom: 6px;
+            font-size: 19px;
+        }
+
+        .infra-card-body p {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+
+        .infra-card-body .address {
+            color: var(--green-mid);
+            font-size: 13px;
+            margin-top: 10px;
+            font-weight: 500;
+            background: var(--green-bg);
+            padding: 4px 14px;
+            border-radius: 30px;
+            display: inline-block;
+        }
+
+        /* ============================================ */
+        /* 10. ПОДПИСКА                                */
+        /* ============================================ */
+        .subscribe-section {
+            background: var(--green-dark);
+            color: #fff;
+            text-align: center;
+            border-top: 4px solid #a5d6a7;
+            border-bottom: 4px solid #a5d6a7;
+        }
+
+        .subscribe-block {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .subscribe-block h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .subscribe-block p {
+            font-size: 18px;
+            margin-bottom: 22px;
+            opacity: 0.9;
+        }
+
+        /* ============================================ */
+        /* 11. КНОПКИ                                  */
+        /* ============================================ */
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .btn-green {
+            background: var(--green-mid);
+            color: #fff;
+        }
+
+        .btn-green:hover {
+            background: var(--green-dark);
+            transform: scale(1.04);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.35);
+        }
+
+        .btn-white {
+            background: #fff;
+            color: var(--green-dark);
+            border: 2px solid #fff;
+        }
+
+        .btn-white:hover {
+            background: transparent;
+            color: #fff;
+            transform: scale(1.04);
+        }
+
+        /* ============================================ */
+        /* 12. ФУТЕР                                    */
+        /* ============================================ */
+        .footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 44px 0 28px;
+            border-top: 4px solid #a5d6a7;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 36px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .footer-col p {
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-col ul a {
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: #a5d6a7;
+        }
+
+        /* ============================================ */
+        /* 13. ПОПАП                                   */
+        /* ============================================ */
+        .popup {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup.active {
+            display: flex;
+        }
+
+        .popup-content {
+            background: var(--white);
+            padding: 36px;
+            border-radius: var(--radius);
+            max-width: 460px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+            border-top: 5px solid var(--green-mid);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 12px;
+            right: 18px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+            transition: 0.3s;
+        }
+
+        .popup-close:hover {
+            color: var(--green-dark);
+        }
+
+        .popup-content h2 {
+            color: var(--green-dark);
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .popup-content p {
+            color: var(--gray-dark);
+            margin-bottom: 18px;
+            font-size: 15px;
+        }
+
+        .popup-content input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #d5dfd5;
+            border-radius: 50px;
+            font-size: 15px;
+            margin-bottom: 14px;
+            transition: 0.3s;
+        }
+
+        .popup-content input:focus {
+            border-color: var(--green-mid);
+            outline: none;
+        }
+
+        .popup-content .btn {
+            width: 100%;
+        }
+
+        .popup-hint {
+            font-size: 13px;
+            color: #999;
+            margin-top: 12px;
+        }
+
+        /* ============================================ */
+        /* 14. АНИМАЦИЯ                                */
+        /* ============================================ */
+        .anim-item {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.7s ease;
+        }
+
+        .anim-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================ */
+        /* 15. АДАПТИВНОСТЬ                             */
+        /* ============================================ */
+        @media (max-width: 992px) {
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                background: var(--green-dark);
+                position: absolute;
+                top: 66px;
+                left: 0;
+                right: 0;
+                padding: 18px 24px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+                gap: 10px;
+                z-index: 1000;
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-list a {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .nav-list a:hover,
+            .nav-list a.active {
+                color: #fff;
+                border-bottom-color: #a5d6a7;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .slide-text h2 {
+                font-size: 22px;
+            }
+
+            .slide-text p {
+                font-size: 15px;
+            }
+
+            .slide-text {
+                padding: 16px 20px;
+                bottom: 28px;
+                width: 88%;
+            }
+
+            .quick-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .slogan-text {
+                font-size: 17px;
+                padding: 12px 18px;
+            }
+
+            .infra-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .slide img {
+                max-height: 300px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-text h2 {
+                font-size: 18px;
+            }
+
+            .slide-text p {
+                font-size: 13px;
+            }
+
+            .slide-text {
+                padding: 12px 16px;
+                bottom: 16px;
+                width: 92%;
+            }
+
+            .slide img {
+                max-height: 200px;
+            }
+
+            .greeting-block {
+                font-size: 18px;
+            }
+
+            .popup-content {
+                padding: 22px;
+            }
+
+            .popup-content h2 {
+                font-size: 20px;
+            }
+
+            .logo a {
+                font-size: 18px;
+            }
+
+            .logo-icon {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- ХЕДЕР (ШАПКА)                                -->
+    <!-- ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">|</span>
+                        <span class="logo-text">Кампус<span class="logo-accent">Тимирязевки</span></span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html" class="active">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- СЛАЙД-ШОУ                                    -->
+    <!-- ============================================ -->
+    <section class="slider">
+        <div class="slideshow-container">
+            <div class="slide fade">
+                <img src="./images/slide1.jpg" alt="Главный корпус РГАУ МСХА" onerror="this.style.display='none'">
+                <div class="slide-text">
+                    <h2>Добро пожаловать в Тимирязевку</h2>
+                    <p>Ваш гид по лучшему аграрному университету страны</p>
+                </div>
+            </div>
+            <div class="slide fade">
+                <img src="./images/slide2.jpg" alt="Научная библиотека РГАУ МСХА" onerror="this.style.display='none'">
+                <div class="slide-text">
+                    <h2>Научная библиотека</h2>
+                    <p>Более 1 миллиона книг и доступ к электронным ресурсам</p>
+                </div>
+            </div>
+            <div class="slide fade">
+                <img src="./images/slide3.jpg" alt="Спортивный комплекс РГАУ МСХА" onerror="this.style.display='none'">
+                <div class="slide-text">
+                    <h2>Спорт в Тимирязевке</h2>
+                    <p>Современный спорткомплекс для занятий 20+ видами спорта</p>
+                </div>
+            </div>
+            <a class="prev" onclick="changeSlide(-1)">❮</a>
+            <a class="next" onclick="changeSlide(1)">❯</a>
+        </div>
+        <div class="dots-container">
+            <span class="dot" onclick="currentSlide(1)"></span>
+            <span class="dot" onclick="currentSlide(2)"></span>
+            <span class="dot" onclick="currentSlide(3)"></span>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ПРИВЕТСТВИЕ ПО ВРЕМЕНИ СУТОК                 -->
+    <!-- ============================================ -->
+    <section class="greeting">
+        <div class="container">
+            <div class="greeting-block" id="greetingBlock"></div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- БЛОК "БЫСТРЫЙ СТАРТ"                         -->
+    <!-- ============================================ -->
+    <section class="quick-start">
+        <div class="container">
+            <h2 class="section-title">Быстрый старт для первокурсника</h2>
+            <div class="quick-cards">
+                <div class="quick-card anim-item">
+                    <div class="quick-icon">≡</div>
+                    <h3>Расписание</h3>
+                    <p>Узнайте своё расписание занятий на семестр</p>
+                    <a href="#" class="btn btn-green">Перейти</a>
+                </div>
+                <div class="quick-card anim-item">
+                    <div class="quick-icon">⌂</div>
+                    <h3>Карта кампуса</h3>
+                    <p>Найдите любой корпус, общежитие или столовую</p>
+                    <a href="#" class="btn btn-green">Смотреть</a>
+                </div>
+                <div class="quick-card anim-item">
+                    <div class="quick-icon">✉</div>
+                    <h3>Чат-бот</h3>
+                    <p>Задайте вопрос и получите ответ мгновенно</p>
+                    <a href="#" class="btn btn-green">Спросить</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- РЕКЛАМНЫЕ ЛОЗУНГИ                            -->
+    <!-- ============================================ -->
+    <section class="slogans">
+        <div class="container">
+            <div class="slogan-block anim-item">
+                <p class="slogan-text">«Добро пожаловать в Тимирязевку! Здесь начинается ваша история успеха»</p>
+            </div>
+            <div class="slogan-block anim-item">
+                <p class="slogan-text">«РГАУ МСХА — больше чем университет. Это сообщество единомышленников»</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ИНФРАСТРУКТУРА (превью на главной)           -->
+    <!-- ============================================ -->
+    <section class="infrastructure-preview">
+        <div class="container">
+            <h2 class="section-title">Инфраструктура кампуса</h2>
+            <div class="infra-grid" id="infraGrid"></div>
+            <div class="text-center">
+                <a href="infrastructure.html" class="btn btn-green">Смотреть все объекты</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ПОДПИСКА                                     -->
+    <!-- ============================================ -->
+    <section class="subscribe-section">
+        <div class="container">
+            <div class="subscribe-block anim-item">
+                <h2>Будьте в курсе событий</h2>
+                <p>Подпишитесь на рассылку и узнавайте о всех новостях кампуса первыми</p>
+                <button class="btn btn-white" onclick="openPopup()">Подписаться</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ФУТЕР (ПОДВАЛ)                               -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h4>Кампус Тимирязевки</h4>
+                    <p>Гид для первокурсников</p>
+                    <p>© 2026 Все права защищены</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Полезное</h4>
+                    <ul>
+                        <li><a href="#">Расписание</a></li>
+                        <li><a href="#">Электронная библиотека</a></li>
+                        <li><a href="#">Студенческий портал</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>ул. Тимирязевская, д. 49</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@timacad.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================ -->
+    <!-- ВСПЛЫВАЮЩЕЕ ОКНО (ПОПАП)                    -->
+    <!-- ============================================ -->
+    <div class="popup" id="popup">
+        <div class="popup-content">
+            <span class="popup-close" onclick="closePopup()">&times;</span>
+            <h2>Подписка на новости</h2>
+            <p>Оставьте свой email, чтобы получать актуальную информацию о жизни кампуса</p>
+            <form id="subscribeForm">
+                <input type="email" placeholder="Введите ваш email" required>
+                <button type="submit" class="btn btn-green">Подписаться</button>
+            </form>
+            <p class="popup-hint">Мы не спамим, только полезная информация</p>
+        </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

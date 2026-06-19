@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Студенческая жизнь — Кампус Тимирязевки</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* ============================================ */
+        /* 1. БАЗОВЫЕ СТИЛИ                             */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a2e1a;
+            background: #f0f5ef;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* 2. ЦВЕТА                                     */
+        /* ============================================ */
+        :root {
+            --green-dark: #1a5c2a;
+            --green-mid: #2e7d32;
+            --green-light: #43a047;
+            --green-pale: #c8e6c9;
+            --green-bg: #e8f5e9;
+            --white: #ffffff;
+            --gray-light: #f5f8f5;
+            --gray: #d5dfd5;
+            --gray-dark: #3a4a3a;
+            --shadow: 0 6px 25px rgba(46, 125, 50, 0.13);
+            --shadow-hover: 0 12px 40px rgba(46, 125, 50, 0.22);
+            --radius: 16px;
+        }
+
+        /* ============================================ */
+        /* 3. ШАПКА                                     */
+        /* ============================================ */
+        .header {
+            background: var(--green-dark);
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            font-weight: 300;
+            color: #a5d6a7;
+        }
+
+        .logo-text {
+            color: #fff;
+        }
+
+        .logo-accent {
+            color: #a5d6a7;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-list a {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            transition: 0.3s;
+            padding: 5px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: #fff;
+            border-bottom-color: #a5d6a7;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 26px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ============================================ */
+        /* 4. ЗАГОЛОВОК СТРАНИЦЫ                       */
+        /* ============================================ */
+        .page-header {
+            background: var(--green-dark);
+            padding: 120px 0 50px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.85;
+        }
+
+        /* ============================================ */
+        /* 5. ОСНОВНОЙ КОНТЕНТ                          */
+        /* ============================================ */
+        .student-life {
+            padding: 60px 0;
+            background: var(--gray-light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--green-dark);
+            font-weight: 700;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--green-mid);
+            margin: 10px auto 0;
+            border-radius: 4px;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .news-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--green-pale);
+            transition: 0.3s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .news-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            background: var(--gray-light);
+        }
+
+        .news-body {
+            padding: 20px;
+        }
+
+        .news-date {
+            color: var(--green-mid);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .news-body h3 {
+            margin: 10px 0;
+            color: var(--green-dark);
+            font-size: 20px;
+        }
+
+        .news-body p {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+
+        .clubs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 25px;
+            margin-bottom: 60px;
+        }
+
+        .club-card {
+            background: var(--white);
+            padding: 26px 20px;
+            border-radius: var(--radius);
+            text-align: center;
+            border: 1px solid var(--green-pale);
+            box-shadow: var(--shadow);
+            transition: 0.3s;
+        }
+
+        .club-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .club-icon {
+            font-size: 38px;
+            margin-bottom: 10px;
+            color: var(--green-mid);
+        }
+
+        .club-card h3 {
+            color: var(--green-dark);
+            margin-bottom: 8px;
+            font-size: 18px;
+        }
+
+        .club-card p {
+            color: var(--gray-dark);
+            font-size: 14px;
+        }
+
+        .club-schedule {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 4px 16px;
+            background: var(--green-bg);
+            border-radius: 30px;
+            font-size: 13px;
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            transition: 0.4s;
+            background: var(--gray-light);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* ============================================ */
+        /* 6. ФУТЕР                                     */
+        /* ============================================ */
+        .footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 44px 0 28px;
+            border-top: 4px solid #a5d6a7;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 36px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .footer-col p {
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-col ul a {
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: #a5d6a7;
+        }
+
+        /* ============================================ */
+        /* 7. АНИМАЦИЯ                                */
+        /* ============================================ */
+        .anim-item {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.7s ease;
+        }
+
+        .anim-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================ */
+        /* 8. АДАПТИВНОСТЬ                             */
+        /* ============================================ */
+        @media (max-width: 992px) {
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                background: var(--green-dark);
+                position: absolute;
+                top: 66px;
+                left: 0;
+                right: 0;
+                padding: 18px 24px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+                gap: 10px;
+                z-index: 1000;
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-list a {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .nav-list a:hover,
+            .nav-list a.active {
+                color: #fff;
+                border-bottom-color: #a5d6a7;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .section-title {
+                font-size: 26px;
+            }
+
+            .clubs-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .clubs-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- ХЕДЕР (ШАПКА)                                -->
+    <!-- ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">|</span>
+                        <span class="logo-text">Кампус<span class="logo-accent">Тимирязевки</span></span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html" class="active">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- ЗАГОЛОВОК СТРАНИЦЫ                           -->
+    <!-- ============================================ -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Студенческая жизнь</h1>
+            <p>Мероприятия, клубы, спорт и многое другое</p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ОСНОВНОЙ КОНТЕНТ                             -->
+    <!-- ============================================ -->
+    <section class="student-life">
+        <div class="container">
+
+            <!-- Новости -->
+            <h2 class="section-title">Новости и анонсы</h2>
+            <div class="news-grid">
+                <div class="news-card anim-item">
+                    <img src="./images/slide1.jpg" alt="День первокурсника" onerror="this.style.display='none'">
+                    <div class="news-body">
+                        <span class="news-date">15 сентября 2026</span>
+                        <h3>День первокурсника в Тимирязевке</h3>
+                        <p>Традиционный праздник посвящения в студенты состоится 20 сентября. Приглашаются все первокурсники!</p>
+                    </div>
+                </div>
+                <div class="news-card anim-item">
+                    <img src="./images/slide3.jpg" alt="Спортивные соревнования" onerror="this.style.display='none'">
+                    <div class="news-body">
+                        <span class="news-date">10 сентября 2026</span>
+                        <h3>Спартакиада первокурсников</h3>
+                        <p>Спортивные соревнования среди студентов первых курсов пройдут 25-27 сентября в спорткомплексе.</p>
+                    </div>
+                </div>
+                <div class="news-card anim-item">
+                    <img src="./images/slide2.jpg" alt="Клуб интеллектуальных игр" onerror="this.style.display='none'">
+                    <div class="news-body">
+                        <span class="news-date">5 сентября 2026</span>
+                        <h3>Набор в клуб интеллектуальных игр</h3>
+                        <p>Приглашаем всех желающих вступить в клуб «Что? Где? Когда?». Первая встреча 22 сентября.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Клубы и секции -->
+            <h2 class="section-title">Студенческие клубы и секции</h2>
+            <div class="clubs-grid">
+                <div class="club-card anim-item">
+                    <div class="club-icon">🎭</div>
+                    <h3>Театральная студия</h3>
+                    <p>Еженедельные репетиции, постановки и участие в фестивалях</p>
+                    <span class="club-schedule">Вторник, четверг 18:00</span>
+                </div>
+                <div class="club-card anim-item">
+                    <div class="club-icon">🎵</div>
+                    <h3>Вокальная студия</h3>
+                    <p>Развитие вокальных навыков, выступления на мероприятиях</p>
+                    <span class="club-schedule">Среда, пятница 17:00</span>
+                </div>
+                <div class="club-card anim-item">
+                    <div class="club-icon">🧠</div>
+                    <h3>Клуб интеллектуальных игр</h3>
+                    <p>Игры «Что? Где? Когда?», «Брейн-ринг», «Своя игра»</p>
+                    <span class="club-schedule">Понедельник 18:30</span>
+                </div>
+                <div class="club-card anim-item">
+                    <div class="club-icon">⚽</div>
+                    <h3>Спортивные секции</h3>
+                    <p>Футбол, баскетбол, волейбол, плавание, атлетика</p>
+                    <span class="club-schedule">Ежедневно по расписанию</span>
+                </div>
+                <div class="club-card anim-item">
+                    <div class="club-icon">💚</div>
+                    <h3>Волонтёрский центр</h3>
+                    <p>Участие в социальных и экологических проектах</p>
+                    <span class="club-schedule">Суббота 10:00</span>
+                </div>
+                <div class="club-card anim-item">
+                    <div class="club-icon">📸</div>
+                    <h3>Фотоклуб</h3>
+                    <p>Мастер-классы, фотосессии, выставки</p>
+                    <span class="club-schedule">Воскресенье 14:00</span>
+                </div>
+            </div>
+
+            <!-- Фотогалерея -->
+            <h2 class="section-title">Фотогалерея мероприятий</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item anim-item"><img src="./images/slide1.jpg" alt="Мероприятие 1" onerror="this.style.display='none'"></div>
+                <div class="gallery-item anim-item"><img src="./images/slide2.jpg" alt="Мероприятие 2" onerror="this.style.display='none'"></div>
+                <div class="gallery-item anim-item"><img src="./images/slide3.jpg" alt="Мероприятие 3" onerror="this.style.display='none'"></div>
+                <div class="gallery-item anim-item"><img src="./images/main-building.jpg" alt="Мероприятие 4" onerror="this.style.display='none'"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ФУТЕР (ПОДВАЛ)                               -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h4>Кампус Тимирязевки</h4>
+                    <p>Гид для первокурсников</p>
+                    <p>© 2026 Все права защищены</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Полезное</h4>
+                    <ul>
+                        <li><a href="#">Расписание</a></li>
+                        <li><a href="#">Электронная библиотека</a></li>
+                        <li><a href="#">Студенческий портал</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>ул. Тимирязевская, д. 49</p>
+                    <p>+7 (495) 123-45-67</p>
+                    <p>info@timacad.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты — Кампус Тимирязевки</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        /* ============================================ */
+        /* 1. БАЗОВЫЕ СТИЛИ                             */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #1a2e1a;
+            background: #f0f5ef;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ============================================ */
+        /* 2. ЦВЕТА                                     */
+        /* ============================================ */
+        :root {
+            --green-dark: #1a5c2a;
+            --green-mid: #2e7d32;
+            --green-light: #43a047;
+            --green-pale: #c8e6c9;
+            --green-bg: #e8f5e9;
+            --white: #ffffff;
+            --gray-light: #f5f8f5;
+            --gray: #d5dfd5;
+            --gray-dark: #3a4a3a;
+            --shadow: 0 6px 25px rgba(46, 125, 50, 0.13);
+            --shadow-hover: 0 12px 40px rgba(46, 125, 50, 0.22);
+            --radius: 16px;
+        }
+
+        /* ============================================ */
+        /* 3. ШАПКА                                     */
+        /* ============================================ */
+        .header {
+            background: var(--green-dark);
+            box-shadow: 0 3px 20px rgba(0, 0, 0, 0.25);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 14px 0;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .logo-icon {
+            font-size: 28px;
+            font-weight: 300;
+            color: #a5d6a7;
+        }
+
+        .logo-text {
+            color: #fff;
+        }
+
+        .logo-accent {
+            color: #a5d6a7;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-list a {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            transition: 0.3s;
+            padding: 5px 0;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-list a:hover,
+        .nav-list a.active {
+            color: #fff;
+            border-bottom-color: #a5d6a7;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 26px;
+            height: 3px;
+            background: #fff;
+            border-radius: 3px;
+            transition: 0.3s;
+        }
+
+        /* ============================================ */
+        /* 4. ЗАГОЛОВОК СТРАНИЦЫ                       */
+        /* ============================================ */
+        .page-header {
+            background: var(--green-dark);
+            padding: 120px 0 50px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            font-size: 20px;
+            opacity: 0.85;
+        }
+
+        /* ============================================ */
+        /* 5. ОСНОВНОЙ КОНТЕНТ                          */
+        /* ============================================ */
+        .contacts-page {
+            padding: 60px 0;
+            background: var(--gray-light);
+        }
+
+        .contacts-wrap {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 40px;
+        }
+
+        .contacts-info {
+            background: var(--white);
+            padding: 35px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .contacts-info h2 {
+            color: var(--green-dark);
+            margin-bottom: 24px;
+            font-size: 26px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 22px;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 22px;
+            min-width: 40px;
+            color: var(--green-mid);
+            font-weight: 700;
+        }
+
+        .contact-item strong {
+            display: block;
+            color: var(--green-dark);
+        }
+
+        .contact-item p {
+            color: var(--gray-dark);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 6px;
+        }
+
+        .social-links a {
+            color: var(--green-mid);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--green-dark);
+        }
+
+        .contacts-map {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .contacts-map iframe {
+            display: block;
+            width: 100%;
+            height: 420px;
+            border: none;
+        }
+
+        /* ============================================ */
+        /* 6. ФУТЕР                                     */
+        /* ============================================ */
+        .footer {
+            background: var(--green-dark);
+            color: rgba(255, 255, 255, 0.8);
+            padding: 44px 0 28px;
+            border-top: 4px solid #a5d6a7;
+        }
+
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 36px;
+        }
+
+        .footer-col h4 {
+            color: #fff;
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .footer-col p {
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 6px;
+        }
+
+        .footer-col ul a {
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-col ul a:hover {
+            color: #a5d6a7;
+        }
+
+        /* ============================================ */
+        /* 7. АНИМАЦИЯ                                */
+        /* ============================================ */
+        .anim-item {
+            opacity: 0;
+            transform: translateY(36px);
+            transition: all 0.7s ease;
+        }
+
+        .anim-item.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ============================================ */
+        /* 8. АДАПТИВНОСТЬ                             */
+        /* ============================================ */
+        @media (max-width: 992px) {
+            .contacts-wrap {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                background: var(--green-dark);
+                position: absolute;
+                top: 66px;
+                left: 0;
+                right: 0;
+                padding: 18px 24px;
+                box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+                gap: 10px;
+                z-index: 1000;
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-list a {
+                color: rgba(255, 255, 255, 0.85);
+            }
+
+            .nav-list a:hover,
+            .nav-list a.active {
+                color: #fff;
+                border-bottom-color: #a5d6a7;
+            }
+
+            .burger {
+                display: flex;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .contacts-map iframe {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .contacts-map iframe {
+                height: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- ХЕДЕР (ШАПКА)                                -->
+    <!-- ============================================ -->
+    <header class="header">
+        <div class="container">
+            <div class="header-inner">
+                <div class="logo">
+                    <a href="index.html">
+                        <span class="logo-icon">|</span>
+                        <span class="logo-text">Кампус<span class="logo-accent">Тимирязевки</span></span>
+                    </a>
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html" class="active">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="burger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============================================ -->
+    <!-- ЗАГОЛОВОК СТРАНИЦЫ                           -->
+    <!-- ============================================ -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Контакты</h1>
+            <p>Свяжитесь с нами любым удобным способом</p>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ОСНОВНОЙ КОНТЕНТ                             -->
+    <!-- ============================================ -->
+    <section class="contacts-page">
+        <div class="container">
+            <div class="contacts-wrap">
+
+                <!-- ==================== -->
+                <!-- ЛЕВАЯ КОЛОНКА        -->
+                <!-- ==================== -->
+                <div class="contacts-info anim-item">
+                    <h2>Контактная информация</h2>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">Адрес</span>
+                        <div>
+                            <strong>Адрес:</strong>
+                            <p>г. Москва, ул. Тимирязевская, д. 49</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">Телефон</span>
+                        <div>
+                            <strong>Приёмная комиссия:</strong>
+                            <p>8 (800) 222-04-02</p>
+                            <strong>Деканат:</strong>
+                            <p>+7 (499) 976-04-80</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">Email</span>
+                        <div>
+                            <strong>Email:</strong>
+                            <p>info@rgau-msha.ru</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="contact-icon">Соцсети</span>
+                        <div>
+                            <strong>Социальные сети:</strong>
+                            <div class="social-links">
+                                <a href="https://vk.com/timacad" target="_blank">VK</a>
+                                <a href="https://t.me/timacad" target="_blank">Telegram</a>
+                                <a href="https://www.youtube.com/@rgau-msha" target="_blank">YouTube</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ==================== -->
+                <!-- ПРАВАЯ КОЛОНКА (КАРТА) -->
+                <!-- ==================== -->
+                <div class="contacts-map anim-item">
+                    <iframe 
+                        src="https://yandex.ru/map-widget/v1/?ll=37.557%2C55.827&z=16&pt=37.557%2C55.827&whatshere%5Bpoint%5D=37.557%2C55.827&whatshere%5Bzoom%5D=16&whatshere%5Borigin%5D=jsapi_7_2_0_direct"
+                        width="100%" 
+                        height="420" 
+                        frameborder="0"
+                        allowfullscreen="true"
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ФУТЕР (ПОДВАЛ)                               -->
+    <!-- ============================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h4>Кампус Тимирязевки</h4>
+                    <p>Гид для первокурсников</p>
+                    <p>© 2026 Все права защищены</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul>
+                        <li><a href="index.html">Главная</a></li>
+                        <li><a href="about.html">О кампусе</a></li>
+                        <li><a href="infrastructure.html">Инфраструктура</a></li>
+                        <li><a href="student-life.html">Студенческая жизнь</a></li>
+                        <li><a href="contacts.html">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Полезное</h4>
+                    <ul>
+                        <li><a href="https://www.timacad.ru/studentu/raspisanie" target="_blank">Расписание</a></li>
+                        <li><a href="https://www.timacad.ru/kampus/karta" target="_blank">Карта кампуса</a></li>
+                        <li><a href="https://portal.timacad.ru" target="_blank">Студенческий портал</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <p>ул. Тимирязевская, д. 49</p>
+                    <p>8 (800) 222-04-02</p>
+                    <p>info@rgau-msha.ru</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+</body>
+</html>
